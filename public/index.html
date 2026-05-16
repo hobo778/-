@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 音乐电台</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- 背景渐变 -->
+  <div class="bg-gradient"></div>
+
+  <div class="container">
+    <!-- 侧边栏 -->
+    <aside class="sidebar" id="sidebar">
+      <div class="logo">
+        <span class="logo-icon">🎵</span>
+        <h1>AI 音乐电台</h1>
+      </div>
+
+      <div class="scene-info" id="sceneInfo">
+        <div class="scene-weather" id="sceneWeather">☀️ 晴 22°C</div>
+        <div class="scene-time" id="sceneTime">周六 下午</div>
+        <div class="scene-suggestion" id="sceneSuggestion">适合来点轻快的音乐～</div>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-btn active" data-view="home">
+          <span class="nav-icon">🏠</span> 首页
+        </button>
+        <button class="nav-btn" data-view="playlists">
+          <span class="nav-icon">📋</span> 场景歌单
+        </button>
+        <button class="nav-btn" data-view="library">
+          <span class="nav-icon">🎼</span> 音乐库
+        </button>
+        <button class="nav-btn" data-view="settings">
+          <span class="nav-icon">⚙️</span> 偏好设置
+        </button>
+      </nav>
+
+      <div class="device-status" id="deviceStatus">
+        <span class="status-dot offline"></span> 音响未连接
+      </div>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+      <!-- 首页视图 -->
+      <section class="view active" id="view-home">
+        <div class="hero-section">
+          <h2>下午好 👋</h2>
+          <p>AI DJ 小音已就位，随时为你挑选好音乐</p>
+        </div>
+
+        <div class="quick-actions">
+          <button class="quick-btn" data-prompt="推荐一首歌给我听">
+            <span>🎯</span> 智能推荐
+          </button>
+          <button class="quick-btn" data-prompt="生成一个适合现在的歌单">
+            <span>📋</span> 场景歌单
+          </button>
+          <button class="quick-btn" data-prompt="心情低落，来首治愈的歌">
+            <span>💚</span> 治愈一下
+          </button>
+          <button class="quick-btn" data-prompt="来点适合运动的音乐">
+            <span>🏃</span> 运动音乐
+          </button>
+        </div>
+
+        <!-- 聊天区 -->
+        <div class="chat-container" id="chatContainer">
+          <div class="chat-messages" id="chatMessages">
+            <div class="message assistant">
+              <div class="msg-avatar">🎙️</div>
+              <div class="msg-bubble">
+                <p>你好！我是你的专属 AI 音乐 DJ <strong>小音</strong> 🎵</p>
+                <p>我可以根据天气、时间和你的心情为你推荐音乐，也能生成场景歌单。试试点击上方的快捷按钮，或者直接告诉我你的想法吧～</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-input-area">
+            <div class="mood-tags" id="moodTags">
+              <button class="mood-tag" data-mood="开心">😊 开心</button>
+              <button class="mood-tag" data-mood="低落">😢 低落</button>
+              <button class="mood-tag" data-mood="疲惫">😴 疲惫</button>
+              <button class="mood-tag" data-mood="专注">🧠 专注</button>
+              <button class="mood-tag" data-mood="浪漫">💕 浪漫</button>
+            </div>
+            <div class="chat-form">
+              <input type="text" id="chatInput" placeholder="跟我说点什么..." autocomplete="off">
+              <button id="sendBtn" class="send-btn">发送</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 歌单视图 -->
+      <section class="view" id="view-playlists">
+        <h2>场景歌单</h2>
+        <div class="playlist-grid" id="playlistGrid">
+          <!-- JS 动态填充 -->
+        </div>
+        <button class="generate-btn" id="generatePlaylistBtn">✨ AI 生成歌单</button>
+      </section>
+
+      <!-- 音乐库视图 -->
+      <section class="view" id="view-library">
+        <h2>我的音乐库</h2>
+        <div class="library-filters">
+          <input type="text" id="librarySearch" placeholder="搜索歌曲或歌手...">
+          <select id="genreFilter">
+            <option value="">全部风格</option>
+            <option value="流行">流行</option>
+            <option value="摇滚">摇滚</option>
+            <option value="民谣">民谣</option>
+            <option value="电子">电子</option>
+            <option value="古典">古典</option>
+            <option value="爵士">爵士</option>
+            <option value="轻音乐">轻音乐</option>
+            <option value="国风">国风</option>
+          </select>
+        </div>
+        <div class="song-list" id="songList">
+          <!-- JS 动态填充 -->
+        </div>
+      </section>
+
+      <!-- 设置视图 -->
+      <section class="view" id="view-settings">
+        <h2>偏好设置</h2>
+        <div class="settings-form">
+          <div class="setting-group">
+            <label>昵称</label>
+            <input type="text" id="settingNickname" value="音乐爱好者">
+          </div>
+          <div class="setting-group">
+            <label>喜欢的风格</label>
+            <div class="tag-select" id="genreTagSelect">
+              <!-- JS 动态填充 -->
+            </div>
+          </div>
+          <div class="setting-group">
+            <label>不喜欢的风格</label>
+            <div class="tag-select" id="dislikeTagSelect">
+              <!-- JS 动态填充 -->
+            </div>
+          </div>
+          <div class="setting-group">
+            <label>偏好语言</label>
+            <div class="tag-select" id="langTagSelect">
+              <!-- JS 动态填充 -->
+            </div>
+          </div>
+          <button id="saveSettingsBtn" class="primary-btn">保存设置</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- 底部播放器 -->
+    <div class="player-bar" id="playerBar">
+      <div class="player-song-info">
+        <div class="player-cover" id="playerCover">🎵</div>
+        <div class="player-details">
+          <div class="player-title" id="playerTitle">未在播放</div>
+          <div class="player-artist" id="playerArtist">AI 音乐电台</div>
+        </div>
+        <button class="player-like" id="playerLike">🤍</button>
+      </div>
+      <div class="player-controls">
+        <button class="ctrl-btn" id="prevBtn">⏮</button>
+        <button class="ctrl-btn ctrl-play" id="playBtn">▶️</button>
+        <button class="ctrl-btn" id="nextBtn">⏭</button>
+      </div>
+      <div class="player-volume">
+        <span>🔈</span>
+        <input type="range" id="volumeSlider" min="0" max="100" value="70" class="volume-slider">
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/player.js"></script>
+  <script src="/js/chat.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

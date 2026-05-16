@@ -1,0 +1,17 @@
+{
+  "name": "music-ai-radio",
+  "version": "1.0.0",
+  "description": "AI音乐电台智能体 - 音乐推荐、场景歌单、AI DJ互动",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.0",
+    "axios": "^1.7.0",
+    "node-schedule": "^2.1.1"
+  }
+}
